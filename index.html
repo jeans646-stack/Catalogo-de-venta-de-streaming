@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASS DESING – Catálogo mejorado</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-y1gUu9PFLUtBK1gWzAhIuOrAmlKUIbPKu2u0XuTW+xuF6jZ7tBmbcJKZB0zWxDrzZx+wTRxZpcNAv86WHNB4EQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- AOS animation library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/png" href="https://kr36.link/uploads/logos/logo_2_1770195580.png">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar navigation -->
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="Navegación lateral">
+        <div class="sidebar-header">
+            <div class="logo-modern">
+                <!-- Se reemplaza la imagen del logotipo por el nombre de la tienda -->
+                <div class="logo-text">
+                    <h3 class="logo-name">JASS DESING</h3>
+                    <span>Tienda Oficial</span>
+                </div>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-category="all">
+                <i class="fas fa-th-large" aria-hidden="true"></i>
+                <span>Catálogo</span>
+            </a>
+            <a href="#" class="menu-item" data-category="4">
+                <i class="fas fa-amazon" aria-hidden="true"></i>
+                <span>Amazon Prime</span>
+            </a>
+            <a href="#" class="menu-item" data-category="1">
+                <i class="fas fa-film" aria-hidden="true"></i>
+                <span>Netflix</span>
+            </a>
+            <a href="#" class="menu-item" data-category="2">
+                <i class="fas fa-star" aria-hidden="true"></i>
+                <span>Disney+</span>
+            </a>
+            <a href="#" class="menu-item" data-category="8">
+                <i class="fas fa-mountain" aria-hidden="true"></i>
+                <span>Paramount+</span>
+            </a>
+            <a href="#" class="menu-item" data-category="10">
+                <i class="fas fa-box" aria-hidden="true"></i>
+                <span>Otros Servicios</span>
+            </a>
+
+        <!-- Enlace de administrador directo en el menú lateral para facilitar el acceso al panel -->
+        <button id="adminBtn" class="menu-item admin-link" type="button">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span>Administrador</span>
+        </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="contact-info">
+                <h4>Contáctanos</h4>
+                <a href="https://wa.me/+573127758115" target="_blank" class="whatsapp-link" rel="noopener">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <span>+573127758115</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content area -->
+    <main class="main-content">
+        <!-- Top bar -->
+        <header class="top-nav" aria-label="Barra superior">
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="top-nav-center">
+                <div class="logo-mobile">
+                    <!-- Se muestra el nombre de la tienda en lugar del logotipo -->
+                    <span class="logo-name">JASS DESING</span>
+                </div>
+            </div>
+            <div class="top-nav-actions">
+                <a href="https://wa.me/+573127758115" target="_blank" class="cta-btn-small" rel="noopener" aria-label="Contactar por WhatsApp">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                </a>
+                <!-- Menú de opciones desplegable -->
+                <div class="options-menu-wrapper">
+                    <button class="options-toggle" id="optionsToggle" aria-label="Menú de opciones">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div class="options-menu" id="optionsMenu" aria-label="Menú de opciones">
+                        <a href="#" class="option-item">Inicio</a>
+                        <a href="#" class="option-item">Servicios</a>
+                        <a href="#" class="option-item">Contacto</a>
+                        <!-- El acceso de administrador se traslada al menú lateral -->
+                        <!-- <button id="adminBtn" class="option-item admin-link">Admin</button> -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search and Filters -->
+        <section class="catalog-filters-modern" aria-label="Filtros del catálogo">
+            <div class="filters-container">
+                <div class="search-section" data-aos="fade-down">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar productos…" aria-label="Buscar productos" />
+                        <button class="search-clear" id="searchClear" aria-label="Borrar búsqueda">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="filters-section" data-aos="fade-up">
+                    <div class="filter-tabs-modern" role="tablist">
+                        <button class="filter-tab active" data-category="all" role="tab">
+                            <span class="tab-text">Todos</span>
+                            <span class="tab-count">8</span>
+                        </button>
+                        <button class="filter-tab" data-category="4" role="tab">
+                            <span class="tab-text">Amazon Prime</span>
+                            <span class="tab-count">2</span>
+                        </button>
+                        <button class="filter-tab" data-category="1" role="tab">
+                            <span class="tab-text">Netflix</span>
+                            <span class="tab-count">1</span>
+                        </button>
+                        <button class="filter-tab" data-category="2" role="tab">
+                            <span class="tab-text">Disney+</span>
+                            <span class="tab-count">1</span>
+                        </button>
+                        <button class="filter-tab" data-category="8" role="tab">
+                            <span class="tab-text">Paramount+</span>
+                            <span class="tab-count">2</span>
+                        </button>
+                        <button class="filter-tab" data-category="10" role="tab">
+                            <span class="tab-text">Otros Servicios</span>
+                            <span class="tab-count">2</span>
+                        </button>
+                    </div>
+                    <div class="sort-and-view">
+                        <div class="sort-options">
+                            <select id="sortSelect" aria-label="Ordenar productos">
+                                <option value="default">Ordenar por</option>
+                                <option value="price-low">Precio: menor a mayor</option>
+                                <option value="price-high">Precio: mayor a menor</option>
+                                <option value="name">Nombre A – Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products grid -->
+        <section class="catalog-products-modern" aria-label="Resultados del catálogo">
+            <div class="products-container">
+                <div class="results-header">
+                    <div class="results-info" id="resultsCount">Mostrando 8 productos</div>
+                </div>
+                <div class="products-grid-catalog" id="productsGrid">
+                    <!-- Product cards -->
+                    <article class="catalog-product-card filtered-in" data-category="4" data-price="3000.00" data-name="Prime pantalla" data-product-id="6" data-aos="fade-up">
+                        <div class="card-badges">
+                            <span class="badge featured">Destacado</span>
+                        </div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_6_1770435659_0.jpg" alt="Prime pantalla" class="carousel-img active" />
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="6" aria-label="Ver detalles de Prime pantalla">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Prime pantalla" data-price="$ 3.000" data-phone="+573127758115" aria-label="Comprar Prime pantalla">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Extra images for modal -->
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_6_1770435659_0.jpg" alt="Prime pantalla imagen adicional" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-amazon" aria-hidden="true"></i>
+                                <span>Amazon Prime</span>
+                            </div>
+                            <h3 class="product-title">Prime pantalla</h3>
+                            <p class="product-description">Prime Video para un dispositivo con garantía. Renovables. Y mucho más.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 3.000</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Prime pantalla" data-price="$ 3.000" data-phone="+573127758115" aria-label="Comprar Prime pantalla">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="6" aria-label="Información de Prime pantalla">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="1" data-price="9900.00" data-name="Netflix" data-product-id="3" data-aos="fade-up">
+                        <div class="card-badges">
+                            <span class="badge featured">Destacado</span>
+                        </div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_3_1770435681_0.png" alt="Netflix imagen 1" class="carousel-img active" />
+                                <img src="https://kr36.link/uploads/products/product_3_1770435681_1.png" alt="Netflix imagen 2" class="carousel-img" />
+                                <div class="carousel-indicators-small">
+                                    <span class="indicator-dot active"></span>
+                                    <span class="indicator-dot"></span>
+                                </div>
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="3" aria-label="Ver detalles de Netflix">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Netflix" data-price="$ 9.900" data-phone="+573127758115" aria-label="Comprar Netflix">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_3_1770435681_0.png" alt="Netflix imagen adicional 1" />
+                                <img src="https://kr36.link/uploads/products/product_3_1770435681_1.png" alt="Netflix imagen adicional 2" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-film" aria-hidden="true"></i>
+                                <span>Netflix</span>
+                            </div>
+                            <h3 class="product-title">Netflix</h3>
+                            <p class="product-description">Netflix para 1 dispositivo compartido.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 9.900</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Netflix" data-price="$ 9.900" data-phone="+573127758115" aria-label="Comprar Netflix">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="3" aria-label="Información de Netflix">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="2" data-price="3500.00" data-name="Disney pantalla sin deportes" data-product-id="1" data-aos="fade-up">
+                        <div class="card-badges">
+                            <span class="badge featured">Destacado</span>
+                        </div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_1_1770435705_0.jpeg" alt="Disney sin deportes imagen 1" class="carousel-img active" />
+                                <img src="https://kr36.link/uploads/products/product_1_1770435705_1.jpg" alt="Disney sin deportes imagen 2" class="carousel-img" />
+                                <div class="carousel-indicators-small">
+                                    <span class="indicator-dot active"></span>
+                                    <span class="indicator-dot"></span>
+                                </div>
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="1" aria-label="Ver detalles de Disney">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Disney pantalla sin deportes" data-price="$ 3.500" data-phone="+573127758115" aria-label="Comprar Disney">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_1_1770435705_0.jpeg" alt="Disney sin deportes imagen adicional 1" />
+                                <img src="https://kr36.link/uploads/products/product_1_1770435705_1.jpg" alt="Disney sin deportes imagen adicional 2" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <span>Disney+</span>
+                            </div>
+                            <h3 class="product-title">Disney pantalla sin deportes</h3>
+                            <p class="product-description">Disney para un dispositivo, sin deportes, con garantía.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 3.500</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Disney pantalla sin deportes" data-price="$ 3.500" data-phone="+573127758115" aria-label="Comprar Disney">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="1" aria-label="Información de Disney">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="8" data-price="1800.00" data-name="Paramount pantalla" data-product-id="12" data-aos="fade-up">
+                        <div class="card-badges">
+                            <span class="badge popular">¡Últimas unidades!</span>
+                        </div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_12_1770435745_0.jpg" alt="Paramount pantalla" class="carousel-img active" />
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="12" aria-label="Ver detalles de Paramount pantalla">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Paramount pantalla" data-price="$ 1.800" data-phone="+573127758115" aria-label="Comprar Paramount pantalla">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_12_1770435745_0.jpg" alt="Paramount pantalla imagen adicional" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-mountain" aria-hidden="true"></i>
+                                <span>Paramount+</span>
+                            </div>
+                            <h3 class="product-title">Paramount pantalla</h3>
+                            <p class="product-description">Paramount para 1 dispositivo.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 1.800</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Paramount pantalla" data-price="$ 1.800" data-phone="+573127758115" aria-label="Comprar Paramount pantalla">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="12" aria-label="Información de Paramount pantalla">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="8" data-price="3500.00" data-name="Paramount cuenta" data-product-id="11" data-aos="fade-up">
+                        <div class="card-badges"></div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_11_1770435723_0.png" alt="Paramount cuenta imagen 1" class="carousel-img active" />
+                                <img src="https://kr36.link/uploads/products/product_11_1770435734_0.png" alt="Paramount cuenta imagen 2" class="carousel-img" />
+                                <div class="carousel-indicators-small">
+                                    <span class="indicator-dot active"></span>
+                                    <span class="indicator-dot"></span>
+                                </div>
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="11" aria-label="Ver detalles de Paramount cuenta">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Paramount cuenta" data-price="$ 3.500" data-phone="+573127758115" aria-label="Comprar Paramount cuenta">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_11_1770435723_0.png" alt="Paramount cuenta imagen adicional 1" />
+                                <img src="https://kr36.link/uploads/products/product_11_1770435734_0.png" alt="Paramount cuenta imagen adicional 2" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-mountain" aria-hidden="true"></i>
+                                <span>Paramount+</span>
+                            </div>
+                            <h3 class="product-title">Paramount cuenta</h3>
+                            <p class="product-description">Paramount completa para 3 dispositivos a la vez.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 3.500</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Paramount cuenta" data-price="$ 3.500" data-phone="+573127758115" aria-label="Comprar Paramount cuenta">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="11" aria-label="Información de Paramount cuenta">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="10" data-price="1000.00" data-name="Vix pantalla" data-product-id="8" data-aos="fade-up">
+                        <div class="card-badges"></div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_8_1770435757_0.jpg" alt="Vix pantalla" class="carousel-img active" />
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="8" aria-label="Ver detalles de Vix pantalla">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Vix pantalla" data-price="$ 1.000" data-phone="+573127758115" aria-label="Comprar Vix pantalla">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_8_1770435757_0.jpg" alt="Vix pantalla imagen adicional" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-box" aria-hidden="true"></i>
+                                <span>Otros Servicios</span>
+                            </div>
+                            <h3 class="product-title">Vix pantalla</h3>
+                            <p class="product-description">Vix para 1 dispositivo.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 1.000</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Vix pantalla" data-price="$ 1.000" data-phone="+573127758115" aria-label="Comprar Vix pantalla">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="8" aria-label="Información de Vix pantalla">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="10" data-price="2000.00" data-name="Vix cuenta" data-product-id="7" data-aos="fade-up">
+                        <div class="card-badges">
+                            <span class="badge popular">¡Últimas unidades!</span>
+                        </div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_7_1770435770_0.png" alt="Vix cuenta imagen 1" class="carousel-img active" />
+                                <img src="https://kr36.link/uploads/products/product_7_1770435770_1.png" alt="Vix cuenta imagen 2" class="carousel-img" />
+                                <div class="carousel-indicators-small">
+                                    <span class="indicator-dot active"></span>
+                                    <span class="indicator-dot"></span>
+                                </div>
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="7" aria-label="Ver detalles de Vix cuenta">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Vix cuenta" data-price="$ 2.000" data-phone="+573127758115" aria-label="Comprar Vix cuenta">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_7_1770435770_0.png" alt="Vix cuenta imagen adicional 1" />
+                                <img src="https://kr36.link/uploads/products/product_7_1770435770_1.png" alt="Vix cuenta imagen adicional 2" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-box" aria-hidden="true"></i>
+                                <span>Otros Servicios</span>
+                            </div>
+                            <h3 class="product-title">Vix cuenta</h3>
+                            <p class="product-description">Vix para 3 dispositivos.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 2.000</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Vix cuenta" data-price="$ 2.000" data-phone="+573127758115" aria-label="Comprar Vix cuenta">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="7" aria-label="Información de Vix cuenta">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="catalog-product-card filtered-in" data-category="4" data-price="6500.00" data-name="Prime cuenta" data-product-id="4" data-aos="fade-up">
+                        <div class="card-badges"></div>
+                        <div class="product-image-wrapper">
+                            <div class="product-image-carousel-auto">
+                                <img src="https://kr36.link/uploads/products/product_4_1770435785_0.png" alt="Prime cuenta" class="carousel-img active" />
+                            </div>
+                            <div class="image-hover-overlay">
+                                <div class="overlay-actions">
+                                    <button class="action-btn view-btn" data-id="4" aria-label="Ver detalles de Prime cuenta">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="action-btn buy-btn" data-name="Prime cuenta" data-price="$ 6.500" data-phone="+573127758115" aria-label="Comprar Prime cuenta">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-data" hidden>
+                                <img src="https://kr36.link/uploads/products/product_4_1770435785_0.png" alt="Prime cuenta imagen adicional" />
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">
+                                <i class="fas fa-amazon" aria-hidden="true"></i>
+                                <span>Amazon Prime</span>
+                            </div>
+                            <h3 class="product-title">Prime cuenta</h3>
+                            <p class="product-description">Prime Video cuenta completa.</p>
+                            <div class="product-price-section">
+                                <div class="price-main">$ 6.500</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-primary-catalog buy-btn" data-name="Prime cuenta" data-price="$ 6.500" data-phone="+573127758115" aria-label="Comprar Prime cuenta">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Comprar</span>
+                                </button>
+                                <button class="btn-secondary-catalog view-btn" data-id="4" aria-label="Información de Prime cuenta">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- No results message -->
+                <div class="no-results-centered" id="noResults" hidden>
+                    <div class="no-results-content">
+                        <div class="no-results-icon"><i class="fas fa-search" aria-hidden="true"></i></div>
+                        <h3>¿Buscabas algo especial?</h3>
+                        <p>Si no encuentras lo que necesitas, contáctanos directamente por WhatsApp.</p>
+                        <div class="no-results-actions">
+                            <button class="btn-primary-catalog" id="showAllBtn">
+                                <i class="fas fa-th-large" aria-hidden="true"></i> Ver todo el catálogo
+                            </button>
+                            <a href="https://wa.me/+573127758115" target="_blank" class="btn-secondary-catalog" rel="noopener">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Contactar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="catalog-cta-modern" data-aos="zoom-in" aria-label="Llamada a la acción">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>¿Buscabas algo especial?</h2>
+                    <p>Si no encuentras lo que necesitas, contáctanos directamente por WhatsApp.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="https://wa.me/+573127758115" target="_blank" class="btn-primary-catalog cta-btn-large" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span>Contactar ahora</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-modern">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <p>© 2026 JASS DESING. Reservados todos los derechos.</p>
+                    <div class="powered-by">
+                        <span>Powered by</span>
+                        <a href="https://k36link.com" target="_blank" class="k36-link" rel="noopener">k36link</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Quick view modal -->
+    <div id="quickViewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <button class="modal-close" aria-label="Cerrar" onclick="closeQuickView()">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+                <div class="modal-body">
+                    <h2 class="modal-title"></h2>
+                    <div class="modal-price"></div>
+                    <div class="modal-slides"></div>
+                    <p class="modal-description"></p>
+                    <div class="modal-nav">
+                        <button class="modal-prev" aria-label="Anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="modal-next" aria-label="Siguiente"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de acceso para Administrador -->
+    <div id="adminModal" class="modal-overlay admin-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <button class="modal-close" aria-label="Cerrar" onclick="closeAdminModal()">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+                <div class="modal-body">
+                    <!-- Panel de autenticación y administración -->
+                    <h2>Acceso Administrador</h2>
+                    <!-- Formulario de login -->
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label for="adminUser">Usuario</label>
+                            <input type="text" id="adminUser" name="usuario" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPass">Contraseña</label>
+                            <input type="password" id="adminPass" name="contraseña" required />
+                        </div>
+                        <div class="modal-actions">
+                            <button type="submit" class="btn-primary-catalog">Entrar</button>
+                        </div>
+                    </form>
+                    <!-- Panel de edición de productos (se muestra tras el login) -->
+                    <div id="adminPanel" style="display: none;">
+                        <h2>Panel de Administración</h2>
+                        <div class="form-group">
+                            <label for="productSelect">Producto</label>
+                            <select id="productSelect"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Precio</label>
+                            <input type="number" id="productPrice" step="0.01" />
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">URL de imagen</label>
+                            <input type="text" id="productImage" />
+                        </div>
+                        <div class="modal-actions">
+                            <button id="saveProductChanges" class="btn-primary-catalog">Guardar cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
